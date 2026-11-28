@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 import logging
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import roc_auc_score, roc_curve
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -188,7 +190,7 @@ def create_main_visualization(plot: bool = False):
         ax3.set_ylim(-0.05, 1.05)
         ax3.set_xlim(-0.05, 1.05)
         # Save
-        signalplot.save("09_flow_assurance_main.png")
+        plt.savefig("09_flow_assurance_main.png")
     logger.info("✓ Created: 09_flow_assurance_main.png")
 
 
@@ -287,13 +289,12 @@ def create_accuracy_visualization(plot: bool = False):
         ax2.set_ylabel("Frequency", fontsize=10)
         ax2.legend(loc="upper right", frameon=False, fontsize=9)
         # Save
-        signalplot.save("09_flow_assurance_accuracy.png")
+        plt.savefig("09_flow_assurance_accuracy.png")
     logger.info("✓ Created: 09_flow_assurance_accuracy.png")
 
 
 def main():
     """Generate all visualizations."""
-    signalplot.apply(font_family="serif")
     logger.info("FLOW ASSURANCE RISK PREDICTION - VISUALIZATION GENERATION")
     logger.info()
     # Set serif font globally
